@@ -11,7 +11,7 @@ export const aboutFaq = {
     },
     {
       title: "What is CANVIVA?",
-      body: "CANVIVA is a family of living plant systems for public spaces. CANVIVA ONE is single-sided. CANVIVA DUO is the double-sided concept, coming soon; final specifications and launch timing remain unconfirmed.",
+      body: "CANVIVA is a family of living plant systems for public spaces. CANVIVA ONE is single-sided. CANVIVA DUO is a double-sided concept, coming soon; it is not currently offered for ordering.",
     },
     {
       title: "Where does HK MINIJUNGLE currently operate?",
@@ -19,7 +19,7 @@ export const aboutFaq = {
     },
     {
       title: "Are product specifications and availability final?",
-      body: "No. Final dimensions, finishes, installation interfaces, lead time, maintenance scope and commercial terms are confirmed for each project. Missing approved materials are labelled on the website.",
+      body: "Dimensions, finishes, installation conditions, delivery arrangements and care responsibilities are agreed for each project. CANVIVA DUO remains a coming-soon concept and is not open for ordering.",
     },
     {
       title: "How can I contact HK MINIJUNGLE?",
@@ -33,7 +33,7 @@ export const aboutFaq = {
     },
     {
       title: "甚麼是 CANVIVA？",
-      body: "CANVIVA 是一套公共空間生命植物系統。CANVIVA ONE 為單面款；CANVIVA DUO 為雙面款意向，即將上市，最終規格與上市時間尚待確認。",
+      body: "CANVIVA 是一套公共空間生命植物系統。CANVIVA ONE 為單面款；CANVIVA DUO 為雙面款意向，即將上市，目前不接受訂購。",
     },
     {
       title: "HK MINIJUNGLE 目前在哪裏營運？",
@@ -41,7 +41,7 @@ export const aboutFaq = {
     },
     {
       title: "產品規格與供應狀態是否已經確定？",
-      body: "尚未完全確定。最終尺寸、飾面、安裝接口、交付時間、養護範圍及商業條款按每個項目確認；尚缺的獲批材料會在網站上明確標示。",
+      body: "尺寸、飾面、安裝條件、交付安排與養護責任按每個項目約定。CANVIVA DUO 仍為即將上市的概念款，目前不接受訂購。",
     },
     {
       title: "如何聯絡 HK MINIJUNGLE？",

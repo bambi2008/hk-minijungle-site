@@ -80,16 +80,16 @@ const pages = {
     "閱讀為香港緊湊辦公室而設計的文章，了解高密度工作環境如何利用垂直界面引入植景。內容討論空間限制、植物系統配置與現場養護，也區分運行記錄與正式環境測試。",
   ],
   "journal/inside-xponge": [
-    "Read about an exchange on smart planting, automated irrigation, environmental sensing and control integration for future application scenarios.",
-    "閱讀有關智慧種植與控制系統整合的交流紀錄，了解自動灌溉、環境感測、裝置控制及運行資料的討論方向，以及這些技術議題如何對應辦公和公共室內空間的實際需要。",
+    "Explore how CANVIVA brings root-zone material, water circulation, lighting and care responsibilities together for workplace and public interiors.",
+    "從根區材料、水循環、補光與養護責任，了解 CANVIVA 的系統設計思路，以及如何按辦公和公共室內空間的實際條件討論配置與服務。內容側重設計原理及現場規劃，具體功能以項目確認範圍為準。",
   ],
   "journal/low-interruption-care": [
     "Read the practice note on indoor planting in Hong Kong ESG work, including biophilic design references and evidence for project disclosure.",
     "閱讀香港 ESG 應用的實踐筆記，了解室內植景如何連結員工福祉、親自然設計及項目證據。文章區分植景設計、披露所需資料和正式認證審查的責任與界線。",
   ],
   "journal/prototype-to-place": [
-    "Read the GreenCanvas trial article on moving a planting system from prototype to field evaluation in Hong Kong, including the intended scope.",
-    "閱讀 GreenCanvas 由原型走向實際場地的文章，了解香港本地試驗所描述的設計、安裝適配、運行觀察與養護評估範圍，以及從場地經驗回饋產品與服務的方向。",
+    "Plan a CANVIVA pilot for a Hong Kong interior, with site-fit checks, agreed care responsibilities and an observation framework before installation.",
+    "了解 CANVIVA 試點如何由場地需求開始規劃，在安裝前共同確認擺放條件、養護責任與觀察記錄，為後續討論配置和服務提供清楚框架。本文是試點規劃介紹，不代表已完成的客戶案例或性能驗證。",
   ],
   "journal/founding-pilot-programme": [
     "See how the CANVIVA pilot article frames shared validation, agreed responsibilities, project records and next steps before installation.",

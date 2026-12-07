@@ -55,9 +55,13 @@ test("Vercel maps exact prerendered pages and no SPA catch-all", () => {
     assert.equal(rule?.destination, `${route}/index.html`);
     assert.ok(existsSync(new URL(`../dist/client${rule.destination}`, import.meta.url)));
   }
-  assert.ok(hosting.rewrites.every((rule) => /^\/(en|zh-hk)(\/[a-z0-9-]+)*$/.test(rule.source)));
+  const localizedFallback = hosting.rewrites.filter(rule => rule.destination.startsWith("/api/not-found?"));
+  assert.deepEqual(localizedFallback, [{ source: "/en/:path*", destination: "/api/not-found?locale=en" }]);
+  assert.deepEqual(hosting.rewrites.at(-1), localizedFallback[0]);
+  const exactRules = hosting.rewrites.filter(rule => !rule.destination.startsWith("/api/not-found?"));
+  assert.ok(exactRules.every((rule) => /^\/(en|zh-hk)(\/[a-z0-9-]+)*$/.test(rule.source)));
   assert.ok(existsSync(new URL("../dist/client/404.html", import.meta.url)));
-  for (const rule of hosting.rewrites) {
+  for (const rule of exactRules) {
     assert.ok(existsSync(new URL(`../dist/client${rule.destination}`, import.meta.url)));
     const redirect = hosting.redirects.find(item => item.destination === rule.source);
     assert.equal(redirect.statusCode, 301);
@@ -68,4 +72,14 @@ test("Vercel maps exact prerendered pages and no SPA catch-all", () => {
     assert.ok(matcher.test(rule.source + "/INDEX.HTML"));
     assert.ok(!matcher.test(rule.source + "/unknown"));
   }
+});
+
+test("unknown English paths return an English document without relying on JavaScript", () => {
+  const response = requestRoute("/en/not-a-real-page");
+  assert.equal(response.status, 404);
+  assert.match(response.body.toString(), /<html lang="en">/);
+  assert.match(response.body.toString(), /This path has not taken root/);
+  assert.doesNotMatch(response.body.toString(), /這條路徑尚未生根|<script\s+type="module"/);
+  assert.match(requestRoute("/zh-hk/not-a-real-page").body.toString(), /這條路徑尚未生根/);
+  assert.equal(requestRoute("/en/not-a-real-page", "HEAD").body, undefined);
 });

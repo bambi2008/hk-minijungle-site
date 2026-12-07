@@ -43,21 +43,21 @@ const platformSteps = [
 
 const homeEntryCards = {
   en: [
-    { number: "01", eyebrow: "Public spaces", title: "Turn an underused wall into a maintained living feature.", body: "From workplaces and shopping malls to brand stores, define the setting, installation boundary and ongoing care together.", href: "/solutions", action: "Explore the settings", status: "Typical budget range pending" },
+    { number: "01", eyebrow: "Public spaces", title: "Turn an underused wall into a maintained living feature.", body: "From workplaces and shopping malls to brand stores, define the setting, installation boundary and ongoing care together.", href: "/solutions", action: "Explore the settings", status: "Configuration and quotation by project" },
   ],
   "zh-hk": [
-    { number: "01", eyebrow: "公共空間", title: "把未被善用的牆面，變成有人負責養護的自然界面。", body: "從辦公、購物商場到品牌店，一起確認空間角色、安裝邊界與持續養護。", href: "/solutions", action: "探索應用場景", status: "典型預算範圍待補充" },
+    { number: "01", eyebrow: "公共空間", title: "把未被善用的牆面，變成有人負責養護的自然界面。", body: "從辦公、購物商場到品牌店，一起確認空間角色、安裝邊界與持續養護。", href: "/solutions", action: "探索應用場景", status: "按場地確認方案與報價" },
   ],
 };
 
 const homeProofCards = {
   en: [
-    { number: "01", meta: "Local validation", title: "HKPC local trial record", body: "A documented local trial and feasibility-assessment path, with the current scope and limits stated rather than presented as a finished client case.", href: "/journal/prototype-to-place", action: "Read the trial record" },
+    { number: "01", meta: "Local validation", title: "Planning a CANVIVA pilot", body: "A documented local trial and feasibility-assessment path, with the current scope and limits stated rather than presented as a finished client case.", href: "/journal/prototype-to-place", action: "Read the trial record" },
     { number: "02", meta: "Product transparency", title: "Known details and missing materials shown together", body: "Product pages separate current information from dimensions, installation conditions, pricing and validation material that still need confirmation.", href: "/products/canviva", action: "Review product information" },
     { number: "03", meta: "Operations readiness", title: "Designed beyond installation", body: "CANVIVA projects define the care owner, service access and records needed to keep the living system operating after handover. AI-enabled operations are scoped only where actually configured.", href: "/technology/proof", action: "See the record approach" },
   ],
   "zh-hk": [
-    { number: "01", meta: "本地驗證", title: "HKPC 本地試驗記錄", body: "公開本地試驗與可行性評估路徑，清楚標示現階段範圍和限制，而不是把它包裝成已完成客戶案例。", href: "/journal/prototype-to-place", action: "閱讀試驗記錄" },
+    { number: "01", meta: "本地驗證", title: "CANVIVA 試點規劃", body: "公開本地試驗與可行性評估路徑，清楚標示現階段範圍和限制，而不是把它包裝成已完成客戶案例。", href: "/journal/prototype-to-place", action: "閱讀試驗記錄" },
     { number: "02", meta: "產品透明度", title: "已知資料與缺少材料並列呈現", body: "產品頁把現有資料，與仍待確認的尺寸、安裝條件、價格及驗證材料清楚分開。", href: "/products/canviva", action: "查看產品資料" },
     { number: "03", meta: "運行準備", title: "不止於完成安裝", body: "CANVIVA 項目會在交付前確認養護責任人、服務通道與持續記錄；只有在實際配置時，才描述 AI-enabled operations 能力。", href: "/technology/proof", action: "了解記錄方式" },
   ],
@@ -92,12 +92,12 @@ const productGuides = {
       ],
       workflow: ["Review the site and operating owner", "Define format, planting and service access", "Confirm installation and care responsibilities", "Pilot, monitor and document"],
       specs: [
-        ["Reference module", "Approx. 550 mm W × 2,400 mm H", "current"],
-        ["Reference planting face", "Approx. 1.32 m² / about 45 plants", "current"],
+        ["Module configuration", "Agreed for each site", "current"],
+        ["Planting composition", "Selected for light and care conditions", "current"],
         ["Frame, finish and fixing", "Final drawings and material schedule required", "required"],
         ["Power, water and drainage", "Site interface schedule required", "required"],
         ["Network and data connection", "System architecture and site requirements required", "required"],
-        ["Routine care", "Current design target: approximately monthly; confirm in service plan", "current"],
+        ["Routine care", "Frequency agreed for the plants, site and service plan", "current"],
       ],
       site: ["Verified wall or floor loading and fixing zone", "Service access without blocking daily circulation", "Confirmed power, water and drainage interfaces", "Reviewed light, air-conditioning and environmental conditions"],
       care: ["Name the client-side operating contact", "Agree routine inspection and plant-replacement boundaries", "Define alert, remote triage and site-response workflow", "Keep readings, actions and before/after records"],
@@ -118,12 +118,12 @@ const productGuides = {
       ],
       workflow: ["了解場地與營運責任人", "定義形式、植物與維護通道", "確認安裝及養護責任", "試點、監測並形成記錄"],
       specs: [
-        ["參考模組", "約 550 mm 寬 × 2,400 mm 高", "current"],
-        ["參考種植面", "約 1.32 m²／約 45 株", "current"],
+        ["模組配置", "按個別場地確認", "current"],
+        ["植物配置", "配合光照及養護條件選配", "current"],
         ["外框、飾面與固定", "需要正式圖紙與材料表", "required"],
         ["電力、供水與排水", "需要場地接口表", "required"],
         ["網絡與數據連接", "需要系統架構及場地要求", "required"],
-        ["常規養護", "現有設計目標約每月一次；以服務計劃確認", "current"],
+        ["常規養護", "按植物、場地與服務計劃約定頻率", "current"],
       ],
       site: ["經確認的牆體／地面荷載與固定區域", "不阻礙日常動線的維護通道", "已確認的電力、供水及排水接口", "經檢視的光照、冷氣及環境條件"],
       care: ["指定客戶方營運聯絡人", "確認巡檢、植物更換與責任邊界", "定義警報、遠程判斷及現場處理流程", "保存讀數、處理動作與前後記錄"],
@@ -603,16 +603,16 @@ function CanvivaDetailPage({ locale, product }) {
           ["6,870人/km²", "香港平均人口密度"],
           ["HKD 130+/ft²/月", "2026 年中環頂級甲級寫字樓基準租金"],
           ["50–60 ft²/工位", "香港高密度辦公的歷史配置水平"],
-          ["1.32 m²／約45株", "單組 CANVIVA 垂直種植面"],
+          ["模組化配置", "按場地確認植景範圍"],
         ],
         bodyTitle: "把有限平面轉化為可生長的垂直界面",
         paragraphs: [
           "香港的緊湊，不只是一種視覺感受。香港政府公布的資料顯示，全港土地面積約為 1,114.57 平方公里，2025 年中人口約 750 萬，平均人口密度約為每平方公里 6,870 人。當城市密度進一步集中到中環這類核心商業區，空間便不再只是容納辦公桌的容器，而是一項需要被精確管理的企業資產。",
           "這種壓力也直接反映在租金上。2026 年上半年，中環甲級寫字樓租金上升 7.3%；One IFC、Two IFC 等指標建築的租金已超過每平方呎每月 HKD 130。若僅以 HKD 130 作示意，一個 500 平方呎的辦公室，每月基本租金便約為 HKD 65,000，全年約 HKD 780,000，尚未計算管理費、差餉及裝修成本。",
           "香港辦公空間的壓縮其實早已發生。CBRE在2015年的工作場所研究中指出，香港新辦公室的靜態配置曾由每個工位約100平方呎，下降至約50–60平方呎，即約4.65–5.57平方米；報告同時把低於60平方呎視為可能影響專注度、協作條件、員工表現及留任的「生產力危險區」。因此，緊湊辦公設計不應只是繼續縮小桌面、收窄通道，而應把更多功能從地面轉移到牆面，釋放有限的平面空間。",
-          "這正是 CANVIVA 的設計起點。單組標準模組約為550毫米寬、2,400毫米高，可形成1.32平方米的垂直種植展示面，配置約45株植物；按展示面計算，相當於每平方米約34株。植物、Xponge生長介質、循環水路、植物照明及固定結構被整合到同一套垂直系統中，不需要以大型盆器或獨立綠化島佔用主要辦公平面。僅以一段550毫米寬的牆面，便能建立從桌面高度延伸至天花附近的完整自然界面。",
+          "CANVIVA 將植物、Xponge 根區材料、循環水路、植物照明與結構整合在模組化垂直系統中。配置從可用牆面、動線與養護通道出發，尺寸及植物密度按個別項目方案確認。",
           "緊湊空間同時意味著環境變化更快：人員集中、冷氣長時間運行、自然通風有限，溫度、濕度及二氧化碳水平都可能在一天內出現明顯波動。只有在項目約定並實際配置監測時，相關讀數才會連接到植物檔案、巡檢、處理動作與服務記錄。",
-          "目前 CANVIVA 的運維設計目標，是把常規現場維護控制在約每月一次，同時利用持續監測補足兩次服務之間的資訊空白。即將導入的AI技術，將進一步分析即時數據與歷史趨勢，協助進行異常識別、風險預警、植物養護建議及維護排程。AI不取代園藝師或物業設施管理人員，而是幫助他們更早發現問題，並以一致、可追蹤的方式完成服務。",
+          "養護安排取決於植物、場地條件與約定服務範圍。水位檢查、植物觀察、清潔、修剪及更換按項目安排，不預設固定的到場頻率。只有在實際配置監測時，相關讀數才納入養護記錄。",
           "香港的室內空氣質素認證計劃採用「卓越級」及「良好級」兩級標準，證書有效期為12個月。項目中實際配置的運行讀數主要服務於日常養護和趨勢提示，不能替代認可機構進行的正式 IAQ 檢測，也不把植物描述為機械通風的替代品。",
           "CANVIVA不是在緊湊辦公室中再加入一件裝飾物，而是把原本閒置的垂直界面轉化為可生長、可維護、可監測的空間基礎設施。對香港辦公室而言，真正有效的自然設計，不是佔用更多面積，而是讓有限空間產生更多長期價值。",
         ],
@@ -632,16 +632,16 @@ function CanvivaDetailPage({ locale, product }) {
           ["6,870 people/km²", "Average population density"],
           ["HKD 130+/ft²/month", "Central Grade-A office rent benchmark"],
           ["50–60 ft²/desk", "Historical high-density workplace allocation"],
-          ["1.32 m² / ~45 plants", "One CANVIVA vertical planting face"],
+          ["Modular configuration", "Planting scope agreed for the site"],
         ],
         bodyTitle: "Turn a constrained floor plate into a living vertical interface",
         paragraphs: [
           "Hong Kong’s compactness is more than a visual impression. Government figures put the territory’s land area at about 1,114.57 square kilometres, with a mid-2025 population of roughly 7.5 million and an average density of 6,870 people per square kilometre. In a core business district such as Central, space is no longer just a container for desks; it is an asset that needs to be managed precisely.",
           "That pressure is visible in rent. Grade-A Central office rents rose in the first half of 2026, with landmark buildings such as One IFC and Two IFC above HKD 130 per square foot per month. At HKD 130 as an illustration, a 500-square-foot office represents about HKD 65,000 in basic monthly rent, or HKD 780,000 a year before management fees, rates and fit-out.",
           "The squeeze on office space has already happened. CBRE’s 2015 workplace research recorded Hong Kong workstation allocations falling from about 100 square feet to 50–60 square feet, a range it described as a productivity danger zone when it drops below 60. Compact-office design therefore needs to move more functions from the floor to the wall, rather than only shrinking desks and corridors.",
-          "That is the starting point for CANVIVA. A standard module of roughly 550 mm wide by 2,400 mm high can form a 1.32-square-metre vertical planting face for about 45 plants—about 34 plants per square metre—integrating planting, Xponge growth media, circulation, lighting and structure without a large planter or green island.",
+          "CANVIVA brings planting, Xponge root-zone material, circulation, lighting and structure into a modular vertical system. The configuration is developed around the available wall, circulation space and access for ongoing care; dimensions and planting density are agreed for the individual project.",
           "Compact space also changes faster: concentrated occupancy, long air-conditioning hours and limited natural ventilation can move temperature, humidity and carbon dioxide over the course of a day. Where monitoring is included in the agreed scope, relevant readings can be connected to plant records, inspections, actions and service history.",
-          "CANVIVA’s operating target is routine on-site care about once a month, with continuous monitoring filling the information gap between visits. Planned AI analysis will support anomaly recognition, risk alerts, care guidance and scheduling; it assists horticulturists and facilities teams rather than replacing them.",
+          "Care is planned around the plants, site conditions and agreed service scope. Water-level checks, plant observation, cleaning, pruning and replacement are arranged for the project; a fixed visit frequency is not assumed. Where monitoring is actually installed, its readings can support the care record.",
           "Hong Kong’s Indoor Air Quality Certification Scheme has Excellent and Good levels, with certificates valid for 12 months. Project operations readings, where configured, support daily care and trend prompts; they do not replace formal IAQ testing by a recognised body, and plants are not described as a substitute for mechanical ventilation.",
           "CANVIVA is not another decorative object in a compact office. It turns an underused vertical interface into living, maintainable and monitorable spatial infrastructure—creating more long-term value from limited space.",
         ],
@@ -884,7 +884,7 @@ export function ArticlePage({ locale, post }) {
   const media = post.galleryLayout === "hero-plus-gallery"
     ? <><ImageFrame src={post.image} alt={data.title} locale={locale} label={imageLabel} eager /><div className="article__media-row article__media-row--gallery">{gallery.map((image) => <ImageFrame key={image} src={image} alt={data.title} locale={locale} label={post.galleryLabel || null} eager />)}</div></>
     : gallery.length
-      ? <div className="article__media-row">{[post.image, ...gallery].map((image) => <ImageFrame key={image} src={image} alt={data.title} locale={locale} label={image === post.image ? imageLabel : null} eager />)}</div>
+      ? <div className="article__media-row">{[post.image, ...gallery].map((image) => <ImageFrame key={image} src={image} alt={data.title} locale={locale} label={image === post.image ? imageLabel : post.galleryLabel || null} eager />)}</div>
       : <ImageFrame src={post.image} alt={data.title} locale={locale} label={imageLabel} eager />;
   return <><article className="article page-shell"><Breadcrumbs locale={locale} items={[{ label: getLocaleCopy(locale).nav.journal, href: journalHref }, { label: data.title }]} /><div className="article__header"><p className="eyebrow">{post.category} · {post.readingTime}</p><h1>{data.title}</h1><p>{data.excerpt}</p><button className="share-button" onClick={() => navigator.clipboard?.writeText(window.location.href)}><ShareNetwork aria-hidden="true" />{locale === "en" ? "Copy article link" : "複製文章連結"}</button></div>{media}<div className="article__body">{data.body.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}<aside><strong>{locale === "en" ? "Practice note" : "實踐筆記"}</strong><p>{locale === "en" ? "This note connects the decisions behind living systems with the spaces and people they serve." : "這篇筆記把自然系統背後的設計決定，連結到實際服務的空間與使用者。"}</p></aside></div></article><FinalCta locale={locale} title={locale === "en" ? "Have a relevant space or perspective?" : "你有相關空間或觀點嗎？"} href={partnerHref} label={getLocaleCopy(locale).common.enquire} /></>;
 }
@@ -898,7 +898,7 @@ export function AboutPage({ locale }) {
       <section className="section section--paper"><div className="page-shell split-copy"><div><p className="eyebrow">What we do</p><h2>{en ? "Design and deliver the living environment." : "設計並交付可持續運行的自然空間。"}</h2></div><div><p className="large-copy">{en ? "We connect spatial design, CANVIVA product systems, planting, installation and project responsibility so living greenery becomes part of the interior—not a disposable decorative layer." : "我們把空間方案、CANVIVA 產品系統、植物配置、安裝交付與項目責任連在一起，讓綠化成為室內的一部分，而不是可被隨意更換的裝飾耗材。"}</p></div></div></section>
       <section className="section section--forest"><div className="page-shell"><SectionHeading eyebrow="Nature + Art + Technology" title={en ? "Technology supports the living asset; it does not replace it." : "科技服務於生命資產，而不是取代它。"} /><div className="value-grid">{[["Nature", en ? "Real living plants and long-term growth." : "真實活體植物與長期生長。"], ["Art", en ? "Planting as part of architectural and interior composition." : "把植物納入建築與室內構成。"], ["Technology", en ? "Materials and operations tools that reduce uncertainty where they are actually configured." : "以材料與運行工具，在實際配置的範圍內降低不確定性。"]].map(([title, body]) => <div key={title}><h3>{title}</h3><p>{body}</p></div>)}</div></div></section>
       <section className="section section--paper"><div className="page-shell about-grid"><div><p className="eyebrow">Project responsibility</p><h2>{en ? "From proposal to handover" : "由方案到交付"}</h2><p>{en ? "HK MINIJUNGLE leads the client conversation, spatial solution, CANVIVA scope, supply, installation and overall project delivery." : "HK MINIJUNGLE 負責客戶溝通、空間方案、CANVIVA 範圍、供貨、安裝與項目整體交付。"}</p></div><div><p className="eyebrow">Living asset thinking</p><h2>{en ? "Designed beyond installation" : "不止於完成安裝"}</h2><p>{en ? "Care ownership, service access and records are considered before handover so the planting can continue to operate as a living asset." : "交付前即考慮養護責任、服務通道與記錄，讓植物作為生命資產持續運行。"}</p></div></div></section>
-      <section className="section section--sand"><div className="page-shell"><SectionHeading eyebrow="FAQ" title={en ? "Clear answers for search and project teams." : "讓搜尋與項目團隊都能取得清楚答案。"} body={en ? "Only confirmed public information is answered here. Project-specific details remain visibly pending until approved." : "此處只回答已確認的公開資料；項目專屬資料在獲批前會保持清楚的待補狀態。"} /><Accordion items={aboutFaq[locale]} /><div className="home-proof-pending"><span>{en ? "Materials required" : "待補充材料"}</span><p>{en ? "Approved client cases and testimonials, verified performance data, final product dimensions and finish schedules, price and lead-time guidance, maintenance SLA and confirmed service coverage beyond Hong Kong." : "獲批准公開的客戶案例與評價、經核實性能數據、最終產品尺寸與飾面表、價格及交期指引、養護 SLA，以及香港以外已確認的服務範圍。"}</p></div></div></section>
+      <section className="section section--sand"><div className="page-shell"><SectionHeading eyebrow="FAQ" title={en ? "Clear answers for search and project teams." : "讓搜尋與項目團隊都能取得清楚答案。"} body={en ? "Explore the system, service scope and the next steps for your space." : "了解系統、服務範圍，以及如何為你的空間展開下一步。"} /><Accordion items={aboutFaq[locale]} /></div></section>
       <FinalCta locale={locale} title={en ? "Discuss a commercial-space project." : "討論你的商業空間項目。"} href={partnerHref} label={en ? "Talk to HK MINIJUNGLE" : "聯絡 HK MINIJUNGLE"} />
     </>
   );
@@ -995,7 +995,7 @@ export function ContactPage({ locale }) {
           </div>
           <div id="project-quotation" className="contact-quotation" ref={quotationRef} tabIndex={-1} aria-labelledby="project-quotation-title">
             <h2 id="project-quotation-title">{locale === "en" ? "Project quotation & requirements" : "項目報價與需求"}</h2>
-            <p>{locale === "en" ? "Share the site, scope and target timeline. Pricing is confirmed for each agreed project; typical budget ranges and lead-time guidance remain pending." : "請提供場地、需求範圍及目標時間。我們按確認的項目方案報價；典型預算範圍與交期指引仍待補充。"}</p>
+            <p>{locale === "en" ? "Share the site, scope and target timeline. We will discuss the configuration, quotation and delivery arrangements for your project." : "請提供場地、需求範圍及目標時間，讓我們一起討論項目配置、報價與交付安排。"}</p>
             <div className="intent-selector" role="radiogroup" aria-label={locale === "en" ? "Project type" : "項目類型"}>{intents.map(([value, label]) => <button type="button" role="radio" aria-checked={intent === value} key={value} onClick={() => setIntent(value)}>{intent === value ? <CheckCircle weight="fill" aria-hidden="true" /> : <span className="radio-dot" />}{label}</button>)}</div>
             {service === "unavailable" ? <p role="status">{locale === "en" ? "Online enquiries are temporarily unavailable. Please email or call us using the details above." : "線上表單暫時無法使用，請透過上方電郵或電話聯絡我們。"}</p> : null}
             <p>{locale === "en" ? "Only your name, email, message and consent are required." : "只需填寫姓名、電郵及需求說明，並同意資料用於回覆。"}</p>

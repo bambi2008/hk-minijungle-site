@@ -71,7 +71,9 @@ for (const location of locations) {
 check(shares.size > 10, "Sharing images must vary by page");
 for (const path of ["/this-does-not-exist", "/en/nope", "/zh-hk/journal/zzz", "/en/about/nope"]) {
   const res = await read(base + path);
-  check(res.status === 404 && meta(await res.text(), "robots") === "noindex", path + " true noindex 404");
+  const html = await res.text();
+  check(res.status === 404 && meta(html, "robots") === "noindex", path + " true noindex 404");
+  if (path.startsWith("/en/")) check(html.includes('<html lang="en">') && html.includes("This path has not taken root.") && !html.includes("這條路徑尚未生根"), path + " server-rendered English 404");
 }
 for (const [from, to] of [["/", "/zh-hk"], ["/?source=seo-check", "/zh-hk?source=seo-check"], ["/en/", "/en"], ["/EN", "/en"], ["/En/SoLuTiOnS/index.html", "/en/solutions"], ["/index.html", "/zh-hk"], ["/EN?source=seo-check", "/en?source=seo-check"]]) {
   const res = await read(base + from, { method: "HEAD" });

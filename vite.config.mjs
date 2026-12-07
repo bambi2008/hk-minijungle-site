@@ -6,7 +6,7 @@ import { fileURLToPath } from "node:url";
 
 // Match production's exact route allowlist without Vite's general SPA fallback.
 const hosting = JSON.parse(readFileSync(new URL("./vercel.json", import.meta.url), "utf8"));
-const previewRoutes = new Map(hosting.rewrites.map(rule => [rule.source, rule.destination]));
+const previewRoutes = new Map(hosting.rewrites.filter(rule => !rule.destination.startsWith("/api/not-found?")).map(rule => [rule.source, rule.destination]));
 const clientRoot = fileURLToPath(new URL("./dist/client", import.meta.url));
 
 const prerenderedPreview = {
@@ -43,7 +43,8 @@ const prerenderedPreview = {
         }
       }
       response.writeHead(404, { "Content-Type": "text/html; charset=utf-8" });
-      response.end(request.method === "HEAD" ? undefined : readFileSync(resolve(clientRoot, "404.html")));
+      const notFoundDocument = /^\/en(?:\/|$)/i.test(pathname) ? "en/404.html" : "404.html";
+      response.end(request.method === "HEAD" ? undefined : readFileSync(resolve(clientRoot, notFoundDocument)));
     });
   },
 };

@@ -19,7 +19,7 @@ export const canvivaModels = [
     slug: "canviva-duo", name: "CANVIVA DUO", nameZh: "雙面款", descriptor: "Double-sided living art", descriptorZh: "雙面植物藝術系統",
     kind: "product", public: true, audience: "work", category: "CANVIVA", format: "duo", status: "development", comingSoon: true, evidence: "concept",
     image: duoSceneImages[0].src, sceneImages: duoSceneImages,
-    en: { short: "A double-sided living planting concept for shared interiors. Coming soon; final design and launch timing are not yet confirmed.", alt: "CANVIVA DUO double-sided concept — coming soon", problem: "Two living faces. A new way to define shared space.", users: ["Shared interiors"], features: ["Double-sided planting concept", "Three supplied design references", "Final specification pending", "Coming soon"] },
-    "zh-hk": { short: "面向共享室內空間的雙面活體植景意向。即將上市，最終設計與上市時間尚待確認。", alt: "CANVIVA DUO 雙面款概念效果——即將上市", problem: "以兩面生長，重新定義共享空間。", users: ["共享室內空間"], features: ["雙面植景意向", "三款設計參考", "最終規格待確認", "即將上市"] },
+    en: { short: "A double-sided living planting concept for shared interiors. Coming soon. Explore the design references for shared interiors.", alt: "CANVIVA DUO double-sided concept — coming soon", problem: "Two living faces. A new way to define shared space.", users: ["Shared interiors"], features: ["Double-sided planting concept", "Three supplied design references", "Shared-interior design references", "Coming soon"] },
+    "zh-hk": { short: "面向共享室內空間的雙面活體植景意向。即將上市，從設計參考探索共享空間的可能。", alt: "CANVIVA DUO 雙面款概念效果——即將上市", problem: "以兩面生長，重新定義共享空間。", users: ["共享室內空間"], features: ["雙面植景意向", "三款設計參考", "共享空間設計參考", "即將上市"] },
   },
 ];

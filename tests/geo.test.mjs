@@ -65,13 +65,13 @@ test("product routes expose ONE and upcoming DUO with distinct deep links", asyn
   }
 });
 
-test("About FAQ schema matches visible questions and leaves missing material visible", async () => {
+test("About FAQ schema matches visible questions without internal material requests", async () => {
   for (const locale of ["en", "zh-hk"]) {
     const html = await read(`dist/client/${locale}/about/index.html`);
     const faq = structuredData(html).find((item) => item["@type"] === "FAQPage");
     assert.equal(faq.mainEntity.length, 5);
     for (const question of faq.mainEntity) assert.match(html, new RegExp(question.name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
-    assert.match(html, locale === "en" ? /Materials required/ : /待補充材料/);
+    assert.doesNotMatch(html, /Materials required|待補充材料|remain visibly pending/);
   }
 });
 
@@ -148,7 +148,7 @@ test("application galleries expose all supplied scenes, unique controls and unch
   }
 });
 
-test("contact route exposes a stable quotation anchor, labelled form and honest price gaps", async () => {
+test("contact route exposes a stable quotation anchor, labelled form and project-based guidance", async () => {
   for (const locale of ["en", "zh-hk"]) {
     const html = await read(`dist/client/${locale}/contact/index.html`);
     assert.match(html, /id="project-quotation"/);
@@ -159,7 +159,7 @@ test("contact route exposes a stable quotation anchor, labelled form and honest 
     assert.match(html, /<button class="submit-button" disabled=""/);
     assert.match(html, /<noscript>/);
     assert.match(html, locale === "en" ? /Request a project quotation/ : /索取項目報價/);
-    assert.match(html, locale === "en" ? /budget ranges and lead-time guidance remain pending/ : /典型預算範圍與交期指引仍待補充/);
+    assert.match(html, locale === "en" ? /quotation and delivery arrangements for your project/ : /項目配置、報價與交付安排/);
   }
 });
 
@@ -170,7 +170,7 @@ test("home exposes seven PDF palette choices and omits the two removed homepage 
     assert.equal((html.match(/aria-controls="plant-design-preview"/g) || []).length, 7);
     assert.doesNotMatch(html, /home-proof|home-process|Three product categories for commercial interiors|三個面向商業室內空間的正式產品分類/);
     assert.match(html, locale === "en" ? /not identification of physical specimens/ : /非實物品種鑑定/);
-    assert.match(html, locale === "en" ? /Materials required/ : /待補充材料/);
+    assert.doesNotMatch(html, /Materials required|待補充材料|flowering varieties remain to be confirmed|開花品種待確認/);
   }
   for (let number = 1; number <= 7; number++) {
     for (const kind of ["scene", "detail"]) {
@@ -195,10 +195,9 @@ test("technology route exposes three honest technical sections and header naviga
     assert.match(html, /why-your-plant-wall-wont-die-dualflow-structure/);
     assert.match(html, /tech-products-redefining-green-living-with-xponge/);
     assert.match(html, /extension\.umn\.edu/);
-    for (const id of ["patent-title", "root-balance-title", "dualflow-title", "matrix-structure-title", "calcium-silicon-title"]) assert.match(html, new RegExp(`id="${id}"`));
-    assert.match(html, locale === "en" ? /patented growing matrix/ : /專利種植基質/);
-    assert.match(html, locale === "en" ? /patent number, title, proprietor/ : /專利號、專利名稱、權利人/);
-    assert.match(html, locale === "en" ? /worldwide protection is not implied/ : /不推定為 HK MINIJUNGLE 自有或全球有效專利/);
+    for (const id of ["material-sources-title", "root-balance-title", "dualflow-title", "matrix-structure-title", "root-conditions-title"]) assert.match(html, new RegExp(`id="${id}"`));
+    assert.match(html, locale === "en" ? /Porous growing matrix/ : /多孔種植基質/);
+    assert.doesNotMatch(html, /專利|[Pp]atented|Materials required|待補充材料/);
     assert.match(html, /junglemat-vertical-greening-system-how-xponge-matrix/);
     assert.doesNotMatch(html, /95%\+|100% sterile|DR FOREST/);
     assert.match(html, locale === "en" ? /reference operating settings/ : /參考運行設定/);

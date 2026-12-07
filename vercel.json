@@ -2,7 +2,10 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "buildCommand": "npm run build",
   "outputDirectory": "dist/client",
-  "functions": { "api/contact.js": { "maxDuration": 60 } },
+  "functions": {
+    "api/contact.js": { "maxDuration": 60 },
+    "api/not-found.js": { "includeFiles": "dist/client/{en,zh-hk}/404.html" }
+  },
   "headers": [
     {"source":"/(.*)","headers":[{"key":"X-Content-Type-Options","value":"nosniff"},{"key":"Referrer-Policy","value":"strict-origin-when-cross-origin"},{"key":"Permissions-Policy","value":"camera=(), microphone=(), geolocation=()"},{"key":"X-Frame-Options","value":"SAMEORIGIN"}]},
     {"source":"/assets/:file","headers":[{"key":"Cache-Control","value":"public, max-age=31536000, immutable"}]},
@@ -70,7 +73,8 @@
     {"source":"/zh-hk/products/doctor-forest","destination":"/zh-hk/products/doctor-forest/index.html"},
     {"source":"/zh-hk/solutions/home","destination":"/zh-hk/solutions/home/index.html"},
     {"source":"/zh-hk/plants","destination":"/zh-hk/plants/index.html"},
-    {"source":"/zh-hk/plant-scan","destination":"/zh-hk/plant-scan/index.html"}
+    {"source":"/zh-hk/plant-scan","destination":"/zh-hk/plant-scan/index.html"},
+    {"source":"/en/:path*","destination":"/api/not-found?locale=en"}
   ],
   "redirects": [
     {"source":"/","destination":"https://hkminijungle.com/zh-hk","statusCode":301},

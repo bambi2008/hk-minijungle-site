@@ -940,3 +940,15 @@ Residual limitation: 当前是三张连续生成关键画面经本地浏览器�
 - src/analytics.js與analyticsPolicy.js已預留Vercel統計；預設雙flag關閉，平台Web Analytics及自訂事件權限未開啟。沒有宣稱新流量、線索數、轉化率或Google索引採納。
 - Standard security入口兩次（整站限定本輪源碼、及server縮小範圍）各回300秒啟動超時，沒有scanId。啟動間以唯讀SQLite核對沒有新註冊紀錄；未進行或冒稱已完成受管理掃描，未封存虛構報告。上次favicon單次豁免不適用。本輪尚不能稱安全／正式端到端驗收完成。
 - 尚待：SMTP Secret、必要安全掃描服務恢復、既有GitHub精確提交／Vercel部署、授權後一封真實TEST及使用者確認收件、統計平台啟用及資料讀回。未更改DNS／帳號／付費方案／平台環境，其他工作樹保留。QA暫用preview與fictional-only harness由本輪啟動，完結時關閉。
+
+# 2026-12-07 — 公開清單修訂與英文404
+
+- 用戶指示讀取並修改2026-12-07清單，並明確確認合作方不點名／保留網址，以及Xponge、DualFlow去掉專利稱謂。完整決策對照見OPEN_ISSUES_2026-12-07.md；沒有將清單內部價格／禁區／未成文簡報變成公開資訊，沒有新發郵件。
+- 已檢查真實工具／Skills；沿用缺失原簡報豁免與sites:sites本地流程（hosting無project_id，保持原Vercel）。invoke vercel:react-best-practices、vercel:verification、local-web-self-check及playwright。沒有新視覺體系，不需另立Product Design視覺系統。保留獨立rebuild、其他聊天AGENTS／文件與輸出。
+- 更動：公開頁、卡片、文章標題／摘要／圖片、FAQ與schema同步清理；兩篇原網址保留，會議合照改現有概念圖片並標概念。未確認尺寸／株數／每月養護與AI宣告撤下，不補別的數字。DUO維持即將上市、不接受訂購。技術原理及有助選型／養護的條件說明保留。42項檢查包含全部46索引頁禁詞與概念標示。
+- 英文404：prerender輸出en/404.html及zh-hk/404.html；固定locale白名單的server/not-found.js與api/not-found.js回404／noindex，vercel精確rewrite之後才加/en/:path*兜底，function明確include兩個生成HTML。vite preview使用同樣英文404。沒有改SMTP實作／密鑰、worker或hosting包裝。
+- build61頁成功，4593 modules；main553.26kB，既有chunk>500kB與plantKnowledge ArrowLeft未使用告警保留。42/42測試通過；首次SEO兩篇ZH摘要64／65字過短，已補足並重新build，最終本地46頁SEO通過。只修改頁面lastmod設2026-12-07，未改頁維持2026-11-05，Article未知日期仍不補造。
+- 真實Playwright：七植物方案逐一切換且無pending文案、技術資料details展開、FAQ實點展開內容正確、中英切換、390px文章docWidth375無水平溢出、兩張概念標示、無pageerror；停用JavaScript的/en/nope回404／lang=en／英文H1。圖集首次立即讀回仍01、後續End檢查曾誤匹配分母03，這兩次不列通過；修正為counter開頭正則及減少動效後，Next02／End03，scrollLeft1503.5／max1504，通過。未修改圖集實作。
+- 本機HTTP實測308至https根；https根及www各301至/zh-hk。本輪未改這項已正常的跳轉；不是沿用外部代理500作失敗結論。
+- Standard ed2b189d-5bab-4480-b994-1bbb1d0b2254 completed、0報告漏洞。0.1.34按runtime綁actual server目錄兩檔；獨立基線／父級source trace與白名單檔案讀取、原詢盤隔離核對完成；支持前端／構建／路由只作context，不冒稱整倉認證。官方SECURITY resolver空結果。report C:/Users/ss/.codex/state/plugins/codex-security/scans/server/unversioned_20261207T061538Z_069fbffe/report.md。部分usage／turn_in_progress不當作最終token總量。Vercel資產納入及404回應屬發布後功能驗收，不預稱通過。
+- 正式發布、精確SHA、原頁200／新404及詢盤GET驗收結果記DEPLOYMENT_REPORT。不宣稱搜尋排名恢復、Google/AI快取更新、GSC統計接通或A18/A02發布；本輪沒有再發TEST。

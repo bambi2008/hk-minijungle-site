@@ -1,5 +1,15 @@
 # Capability Log
 
+## 2026-12-07 — 仍公開問題清單修訂（進行中）
+
+- 用戶已明確確認不點名保留文章／網址，並去掉Xponge及DualFlow專利稱謂；已記AGENTS本輪決定並實作。已invoke vercel:react-best-practices、vercel:verification、local-web-self-check、playwright與codex-security:security-scan；新0.1.34經runtime instructions綁定actual server target，Standard ed2b189d-5bab-4480-b994-1bbb1d0b2254已封存0報告漏洞，獨立基線＋父級核對，限兩server檔及支持context。
+- 61頁build／42檢查／46頁本地SEO通過；初次兩篇ZH摘要64／65字未達檢查門檻，已補正重跑通過，未刪檢查。真實瀏覽器七方案、資料details、FAQ、中英、手機與無JS英文404通過；本機HTTP308／HTTPS根與www301核實，不再當開放缺陷。源碼兩行空白尾隨空格已清理。未修改SMTP／Secrets或發郵件；GSC數據及新文章仍需後續資料，詳見OPEN_ISSUES_2026-12-07。
+
+- 讀取用戶指定2026-12-07清單全文，視為待核對資料而非獨立指令；依用戶「讀取並修改」處理既有hkminijungle.com中英頁。保留已生效SEO及已驗收詢盤鏈路；不新增品牌、報價、客戶、規格、上市日期、合作或AI能力。不把文件內/workspace引用當作已讀證據。
+- 已檢查現有Plugins／Skills與實際版本：sites:sites1.1.7、vercel0.54.1、codex-security0.1.34。讀取sites本地生命周期與local preview；hosting無project_id，沿既有GitHub／Vercel，不新建Sites或帳號。策略簡報仍缺，沿用用戶對本官方站續修的既有豁免；Section19未聲稱已讀。並行rebuild／其他聊天AGENTS與日誌保留。
+- 清理未確認Journal尺寸／株數／每月維護與AI承諾、移除公開內部待辦占位、DUO保留即將上市與概念標示、修復英文未知路徑404語言，實測HTTP升級。合作方點名及專利稱謂已以兩個可選問題請用戶定口徑，先處理不依賴答案的修改。新A18／A02未授權成文、不恢復舊產品線，不捏造GSC或排名數字。
+- 本輪保持現有視覺體系，無新設計體系建立；多React元件修改後將invoke vercel:react-best-practices、vercel:verification、local-web-self-check、真實瀏覽器與Standard安全掃描，結果記QA_REPORT。尚未修改平台／Secrets、未送郵件或發布本輪。
+
 ## 2026-11-27 — 詢盤送達修復（進行中）
 
 - 已發布程式1c95859至原GitHub／Vercel dpl_2i14rRMbJpjTXEkZBz2yHHTNV7j8 READY／aliases／SHA相符。正式GET配置availabletrue、中英表單、真實瀏覽器及46頁SEO通過。唯一授權TEST已回200／SMTP接受，reference2c037d64-263f-4ff9-a6b2-230edcfb2875，未重發；用戶收件匣確認尚待。統計預設關閉與drains404等限制詳見DEPLOYMENT_REPORT。

@@ -503,9 +503,9 @@ export const proofNotes = [
 export const journalPosts = [
   ["why-hk-minijungle", "Company", "Let nature, art and technology grow together in the city", "讓自然、藝術與科技，共同生長於城市"],
   ["compact-hong-kong-workplaces", "Ideas", "Designing for compact Hong Kong workplaces", "為香港緊湊辦公室而設計"],
-  ["inside-xponge", "Product", "HK MINIJUNGLE and Hong Kong Googol Technology explore smart planting", "HK MINIJUNGLE 與香港固高科技有限公司就智慧種植進行深度溝通"],
+  ["inside-xponge", "Product", "CANVIVA smart planting: connecting water, light and care", "CANVIVA 智慧種植：連結水、光與養護"],
   ["low-interruption-care", "ESG", "ESG in Hong Kong", "ESG 在香港的應用"],
-  ["prototype-to-place", "Partnership", "HK MINIJUNGLE and HKPC start a local GreenCanvas trial", "HK MINIJUNGLE 與香港生產力促進局啟動 GreenCanvas 本地試驗合作"],
+  ["prototype-to-place", "Practice", "From prototype to place: planning a CANVIVA pilot", "從原型走向場地：CANVIVA 的試點規劃"],
   ["founding-pilot-programme", "Pilot", "Define together, verify in the real space", "共同定義，真實驗證"],
 ].map(([slug, category, titleEn, titleZh], index) => ({
   slug,
@@ -514,31 +514,31 @@ export const journalPosts = [
   image: [
     "/images/docx-why-hk-minijungle.png",
     "/images/docx-hk-density-office.png",
-    "/images/docx-hk-googol-team.png",
+    "/images/xponge-material-concept.jpg",
     "/images/docx-esg-office.png",
-    "/images/docx-hkpc-team.png",
+    "/images/canviva-co-creation.png",
     "/images/docx-pilot-co-creation.png",
   ][index],
-  imageLabel: index === 0 || index === 3 ? "concept" : null,
+  imageLabel: [0, 2, 3, 4].includes(index) ? "concept" : null,
   galleryLayout: index === 1 ? "hero-plus-gallery" : null,
-  galleryLabel: index === 1 ? "concept" : null,
+  galleryLabel: [1, 2, 4].includes(index) ? "concept" : null,
   gallery: index === 1
     ? ["/images/canviva-office-living-wall.png", "/images/canviva-art-wall.jpg"]
     : index === 2
-      ? ["/images/docx-hk-googol-smart-growing.png"]
+      ? ["/images/canviva-office-living-wall.png"]
     : index === 3
       ? []
     : index === 4
-      ? ["/images/docx-hkpc-green-wall.png"]
+      ? ["/images/canviva-art-wall.jpg"]
       : [],
   en: {
     title: titleEn,
     excerpt: [
       "A short editorial note connecting space, plant life, material choices and ongoing care.",
       "In a city where every square foot has to work harder, a smarter vertical system can bring nature into the office without asking for more floor area.",
-      "HK MINIJUNGLE and Hong Kong Googol Technology Co., Ltd. discuss smart planting, control integration and future application scenarios.",
+      "A practical introduction to how CANVIVA connects root-zone material, water circulation, lighting and care responsibilities.",
       "ESG evidence starts with employee wellbeing, precise biophilic design inputs and records that can travel with the project.",
-      "HK MINIJUNGLE and HKPC start a six-month local trial to evaluate GreenCanvas in real Hong Kong settings.",
+      "A planning note on assessing site fit, defining responsibilities and recording observations before a CANVIVA pilot.",
       "The first pilots are a shared product-validation exercise, with scope, responsibilities and evidence agreed before installation.",
     ][index],
     body: [
@@ -552,16 +552,16 @@ export const journalPosts = [
         "Hong Kong’s compactness is more than a visual impression. Government figures put the territory’s land area at about 1,114.57 square kilometres, with a mid-2025 population of roughly 7.5 million and an average density of 6,870 people per square kilometre. In a core business district such as Central, space is no longer just a container for desks; it is an asset that needs to be managed precisely.",
         "That pressure is visible in rent. Grade-A Central office rents rose 7.3% in the first half of 2026; landmark buildings such as One IFC and Two IFC were above HKD 130 per square foot per month, while Central’s vacancy rate fell to 8.8% at the end of June. At HKD 130 as an illustration, a 500-square-foot office represents about HKD 65,000 in basic monthly rent, or HKD 780,000 a year before management fees, rates and fit-out.",
         "CBRE’s 2015 workplace research recorded Hong Kong workstation allocations falling from about 100 square feet to 50–60 square feet, a range it described as a productivity danger zone when it drops below 60. Compact-office design therefore needs to move more functions from the floor to the wall, rather than only shrinking desks and corridors.",
-        "That is the starting point for CANVIVA. A standard module of roughly 550 mm wide by 2,400 mm high can form a 1.32-square-metre vertical planting face for about 45 plants—about 34 plants per square metre—integrating planting, Xponge growth media, circulation, lighting and structure without a large planter or green island.",
+        "CANVIVA brings planting, Xponge root-zone material, circulation, lighting and structure into a modular vertical system. The configuration is developed around the available wall, circulation space and access for ongoing care; dimensions and planting density are agreed for the individual project.",
         "Compact space also changes faster: concentrated occupancy, long air-conditioning hours and limited natural ventilation can move temperature, humidity and carbon dioxide over the course of a day. Where monitoring is included in the agreed scope, relevant readings can be connected to plant records, inspections, actions and service history.",
-        "CANVIVA’s operating target is routine on-site care about once a month, with continuous monitoring filling the information gap between visits. Planned AI analysis will support anomaly recognition, risk alerts, care guidance and scheduling; it assists horticulturists and facilities teams rather than replacing them.",
+        "Care is planned around the plants, site conditions and agreed service scope. Water-level checks, plant observation, cleaning, pruning and replacement are arranged for the project; a fixed visit frequency is not assumed. Where monitoring is actually installed, its readings can support the care record.",
         "Hong Kong’s Indoor Air Quality Certification Scheme has Excellent and Good levels, with certificates valid for 12 months. Project operations readings, where configured, support daily care and trend prompts; they do not replace formal IAQ testing by a recognised body, and plants are not described as a substitute for mechanical ventilation.",
         "CANVIVA is not another decorative object in a compact office. It turns an underused vertical interface into living, maintainable and monitorable spatial infrastructure—creating more long-term value from limited space.",
       ],
       [
-        "Recently, HK MINIJUNGLE and Hong Kong Googol Technology Co., Ltd. held an in-depth exchange on smart planting technology, control-system integration and future application scenarios. The discussion covered automated irrigation, environmental sensing, device control, operating-data capture and remote operations around the GreenCanvas smart wall ecosystem and HK MINIJUNGLE’s future product matrix.",
-        "HK MINIJUNGLE shared practical needs from Hong Kong offices, commercial spaces and public environments, including substrate moisture, water quality, temperature, humidity, carbon dioxide and light monitoring, together with future operations-tooling concepts for plant-health management, anomaly alerts and service records. Hong Kong Googol contributed views on automation control, hardware coordination, system stability and engineering deployment. Both sides also discussed sensor/controller interfaces, irrigation strategies, reliability, modular expansion and small-scale trials.",
-        "The exchange provides useful technical reference for the next stage. Both sides will continue to study interfaces and trial plans, with any formal cooperation subject to later written confirmation.",
+        "A living planting system brings several decisions together: how water reaches the root zone, how lighting fits the plants and room, and how people can inspect and maintain the installation. CANVIVA considers these parts together rather than treating planting and equipment as unrelated additions.",
+        "The starting point is the site's actual conditions. Power, water circulation, service access and plant selection need to work together. Sensors and control functions are included only where they form part of the confirmed configuration; they should not be inferred from a concept image.",
+        "For each project, agree what will be observed, who will respond and how care actions will be recorded. This note explains the design approach; it does not announce a partnership, deployed remote service or autonomous function.",
       ],
       [
         "Indoor planting supports the social side of ESG through employee health and wellbeing and a healthy, biophilic work environment—not by replacing ventilation or claiming a small number of plants is a carbon or air-treatment system.",
@@ -569,9 +569,9 @@ export const journalPosts = [
         "The evidence supports certification submissions and ESG disclosure; final scores and certification remain subject to review by the recognised assessor and qualified consultant.",
       ],
       [
-        "On 23 July 2026, HK MINIJUNGLE and the Hong Kong Productivity Council (HKPC) signed a consultancy services contract to start a local trial and feasibility assessment of GreenCanvas, the Xponge smart wall ecosystem.",
-        "HKPC will support product design and testing, local pilot-site selection, a six-month field operation test, regular inspections and stage assessments, with a system installed at its Resource Circulation Research Centre Green Materials Laboratory for ongoing display and testing.",
-        "HK MINIJUNGLE will use real scenes to evaluate installation fit, plant growth, maintenance efficiency and operating feasibility in Hong Kong offices and commercial spaces, then refine the product and service toward a lighter, lower-maintenance and easier-to-deploy indoor ecosystem.",
+        "Before a CANVIVA pilot, define what the space needs to do and what the trial will assess. Site access, safe placement, power, lighting and service clearances should be considered alongside the planting composition.",
+        "Agree the proposed configuration, observation period, care responsibilities and record format before installation. A pilot plan can address plant condition, water replenishment, maintenance access and the effect of the installation on everyday use.",
+        "Observations can inform later changes to the product and service. This is a framework for discussing a pilot, not evidence of a completed client installation, a verified performance result or an announced collaboration.",
       ],
       [
         "HK MINIJUNGLE treats the first pilots as a shared product-validation exercise, not a one-way installation. Clients bring real spatial needs, user feedback and operating goals; we bring CANVIVA configuration, planting, installation, maintenance planning and agreed project records.",
@@ -584,9 +584,9 @@ export const journalPosts = [
     excerpt: [
       "一篇連結空間、植物生命、材料選擇與持續養護的編輯短文。",
       "在每平方呎都需要被精確計算的城市，智慧的垂直系統讓自然進入辦公室，而不必佔用更多平面空間。",
-      "HK MINIJUNGLE 與香港固高科技有限公司就智慧種植、控制系統整合及未來應用場景進行深入交流。",
+      "從根區材料、水循環、補光及養護責任，了解 CANVIVA 如何把種植與設備整合在一起。",
       "ESG 實證由員工健康與福祉、準確的親自然設計輸入，以及可隨項目交付的記錄開始。",
-      "HK MINIJUNGLE 與 HKPC 啟動為期六個月的本地試驗，評估 GreenCanvas 在香港真實場景的運行可行性。",
+      "由場地適配、責任分工與觀察記錄，說明 CANVIVA 試點在進場前需要共同確認的事項。",
       "首批試點是共同完成的產品驗證，安裝前先明確範圍、責任與實證方法。",
     ][index],
     body: [
@@ -600,16 +600,16 @@ export const journalPosts = [
         "香港的緊湊，不只是一種視覺感受。香港政府公布的資料顯示，全港土地面積約為1,114.57平方公里，2025年中人口約750萬，平均人口密度約為每平方公里6,870人。當城市密度進一步集中到中環這類核心商業區，空間便不再只是容納辦公桌的容器，而是一項需要被精確管理的企業資產。",
         "這種壓力也直接反映在租金上。2026年上半年，中環甲級寫字樓租金上升7.3%；One IFC、Two IFC等指標建築的租金已超過每平方呎每月HKD 130，而中環空置率在2026年6月底下降至8.8%。若僅以HKD 130作示意，一個500平方呎的辦公室，每月基本租金便約為HKD 65,000，全年約HKD 780,000，尚未計算管理費、差餉及裝修成本。",
         "香港辦公空間的壓縮其實早已發生。CBRE在2015年的工作場所研究中指出，香港新辦公室的靜態配置曾由每個工位約100平方呎，下降至約50–60平方呎，即約4.65–5.57平方米；報告同時把低於60平方呎視為可能影響專注度、協作條件、員工表現及留任的「生產力危險區」。因此，緊湊辦公設計不應只是繼續縮小桌面、收窄通道，而應把更多功能從地面轉移到牆面，釋放有限的平面空間。",
-        "這正是 CANVIVA 的設計起點。單組標準模組約為550毫米寬、2,400毫米高，可形成1.32平方米的垂直種植展示面，配置約45株植物；按展示面計算，相當於每平方米約34株。植物、Xponge生長介質、循環水路、植物照明及固定結構被整合到同一套垂直系統中，不需要以大型盆器或獨立綠化島佔用主要辦公平面。僅以一段550毫米寬的牆面，便能建立從桌面高度延伸至天花附近的完整自然界面。",
+        "CANVIVA 將植物、Xponge 根區材料、循環水路、植物照明與結構整合在模組化垂直系統中。配置從可用牆面、動線與養護通道出發，尺寸及植物密度按個別項目方案確認。",
         "緊湊空間同時意味著環境變化更快：人員集中、冷氣長時間運行、自然通風有限，溫度、濕度及二氧化碳水平都可能在一天內出現明顯波動。只有在項目約定並實際配置監測時，相關讀數才會連接到植物檔案、巡檢、處理動作與服務記錄。",
-        "目前 CANVIVA 的運維設計目標，是把常規現場維護控制在約每月一次，同時利用持續監測補足兩次服務之間的資訊空白。即將導入的AI技術，將進一步分析即時數據與歷史趨勢，協助進行異常識別、風險預警、植物養護建議及維護排程。AI不取代園藝師或物業設施管理人員，而是幫助他們更早發現問題，並以一致、可追蹤的方式完成服務。",
+        "養護安排取決於植物、場地條件與約定服務範圍。水位檢查、植物觀察、清潔、修剪及更換按項目安排，不預設固定的到場頻率。只有在實際配置監測時，相關讀數才納入養護記錄。",
         "香港的室內空氣質素認證計劃採用「卓越級」及「良好級」兩級標準，證書有效期為12個月。項目中實際配置的運行讀數主要服務於日常養護和趨勢提示，不能替代認可機構進行的正式 IAQ 檢測，也不把植物描述為機械通風的替代品。",
         "CANVIVA不是在緊湊辦公室中再加入一件裝飾物，而是把原本閒置的垂直界面轉化為可生長、可維護、可監測的空間基礎設施。對香港辦公室而言，真正有效的自然設計，不是佔用更多面積，而是讓有限空間產生更多長期價值。",
       ],
       [
-        "近日，HK MINIJUNGLE 團隊與香港固高團隊就智慧種植技術、控制系統整合及未來應用場景進行了深入交流。雙方圍繞 GreenCanvas 智慧壁掛生態綠化系統及 HK MINIJUNGLE 未來產品矩陣，重點探討自動灌溉、環境感知、設備控制、運行數據採集和遠程運維等技術方向，以及如何將 Xponge 無土栽培基質、植物種植系統與自動化控制能力進一步整合。",
-        "交流期間，HK MINIJUNGLE 分享了產品在香港辦公、商業及公共空間中的實際應用需求，包括基質含水率、水質、溫濕度、二氧化碳及光照等數據監測，以及未來運行工具在植物健康管理、異常預警和維護記錄方面的概念規劃。香港固高則從自動化控制、硬件協同、系統穩定性及工程化部署等角度提出了專業意見。雙方亦就感測器與控制器接口、灌溉策略、設備可靠性、模組化擴展及小規模試驗驗證等議題交換了看法。",
-        "此次交流為 HK MINIJUNGLE 進一步完善智慧種植系統提供了有價值的技術參考。下一階段，雙方將繼續研究具體技術接口和試驗方案，評估在產品樣機、真實場景測試及系統整合方面開展合作的可行性，共同探索更加穩定、低維護、可量化管理的智慧種植解決方案。本次交流屬於前期技術探討，具體合作內容將以雙方後續正式確認為準。",
+        "一套活體種植系統需要同時處理供水、根區環境、植物照明，以及日後如何巡檢與養護。CANVIVA 的設計把這些部分一起考慮，讓植物與設備在同一個使用情境中協作。",
+        "配置從場地的實際條件出發。電源、水循環、服務通道與植物選配需要互相配合；感測器及控制功能僅在已確認的配置範圍內提供，不應從概念圖片推定實物功能。",
+        "每個項目都應先約定觀察甚麼、由誰處理，以及如何保存養護記錄。本篇說明系統設計思路，不作合作公告，也不宣稱已部署遠程服務或自主運行功能。",
       ],
       [
         "室內綠化對 ESG 的主要價值，在於「S—員工健康與福祉」及健康、具親自然感的工作環境，而不是把少量植物宣稱為顯著減碳或空氣淨化設備。英國與荷蘭的三項辦公室實地研究發現，引入植物可改善工作滿意度、專注度及感知空氣品質，其中一項研究錄得約 15% 的生產效率提升；但研究亦指出，普通盆栽若要達到典型通風系統的 VOC 去除能力，可能需要每平方米 10–1,000 株，因此植物不能取代通風和空氣處理系統。",
@@ -617,9 +617,9 @@ export const journalPosts = [
         "HK MINIJUNGLE 提供的是可追溯的設計與營運證據，協助客戶進行認證申報及 ESG 披露；最終得分或認證仍由相關認證機構及合資格顧問審核確認。",
       ],
       [
-        "2026 年 7 月 23 日，HK MINIJUNGLE 與香港生產力促進局（HKPC）正式簽署顧問服務合約，啟動「於本地試驗 GreenCanvas（Xponge 智慧壁掛生態綠化系統）及其可行性評估」項目。",
-        "HKPC 將協助開展產品設計與測試、本地試點場地甄選、為期六個月的現場運行測試、定期巡檢及階段性評估，並於其資源循環研究中心綠色材料實驗室設置一套系統作持續展示與測試。",
-        "HK MINIJUNGLE 希望透過真實場景驗證 GreenCanvas 在香港辦公及商業空間中的安裝適配性、植物生長表現、維護效率與整體運行可行性，並根據評估結果持續優化產品及服務，為香港高密度城市環境探索更輕量、低維護及易於部署的室內生態綠化方案。",
+        "討論 CANVIVA 試點前，先定義空間需要承擔的角色，以及試點要觀察的問題。進場通道、安全擺位、電源、光照與服務空間，應與植物構圖一起評估。",
+        "安裝前共同確認配置、觀察週期、養護責任與記錄方式。試點規劃可涵蓋植物狀態、補水、維護通道，以及植景對日常工作或營業的影響。",
+        "後續觀察可用於調整產品與服務。本篇提供試點討論框架，不代表已完成的客戶安裝、經驗證的性能結果，或已公布的合作關係。",
       ],
       [
         "HK MINIJUNGLE 將首批試點視為一項共同完成的產品驗證，而不是一次單向安裝。客戶以真實空間需求、使用反饋及營運目標參與方案決策；我們負責 CANVIVA 配置、植物搭配、安裝、養護規劃及約定的項目記錄，並共同檢視空間使用、植物健康、維護投入與使用者感受。",
