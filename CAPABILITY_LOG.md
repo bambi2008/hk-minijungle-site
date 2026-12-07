@@ -2,6 +2,8 @@
 
 ## 2026-12-07 — 仍公開問題清單修訂（進行中）
 
+- 最終狀態：本輪已發布；下方進行中描述為歷史步驟。精確GitHub4bd42b161b4f610b27870a6129ca4e142a38a307、Vercel dpl_8A2wFZcgdZfdNT4ZY1ptdSz9C8bG READY／SHA／aliases一致。invoke vercel:deployments-cicd，使用既有MCP從Git精確提交構建。正式46頁SEO、兩英文無JS真404、四原文章200／概念標示、技術展開及詢盤GET／表單啟用通過；無pageerror、不發信。見DEPLOYMENT_REPORT；GSC／快取／新文章不算完成。
+
 - 用戶已明確確認不點名保留文章／網址，並去掉Xponge及DualFlow專利稱謂；已記AGENTS本輪決定並實作。已invoke vercel:react-best-practices、vercel:verification、local-web-self-check、playwright與codex-security:security-scan；新0.1.34經runtime instructions綁定actual server target，Standard ed2b189d-5bab-4480-b994-1bbb1d0b2254已封存0報告漏洞，獨立基線＋父級核對，限兩server檔及支持context。
 - 61頁build／42檢查／46頁本地SEO通過；初次兩篇ZH摘要64／65字未達檢查門檻，已補正重跑通過，未刪檢查。真實瀏覽器七方案、資料details、FAQ、中英、手機與無JS英文404通過；本機HTTP308／HTTPS根與www301核實，不再當開放缺陷。源碼兩行空白尾隨空格已清理。未修改SMTP／Secrets或發郵件；GSC數據及新文章仍需後續資料，詳見OPEN_ISSUES_2026-12-07。
 

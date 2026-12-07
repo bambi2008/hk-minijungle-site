@@ -1,5 +1,14 @@
 # 官網發佈記錄
 
+## 2026-12-07 — 公開文案清理與英文404（已發布）
+
+- 用戶確認合作方不點名、文章原網址保留、Xponge／DualFlow先撤去專利稱謂。移除未確認規格、AI承諾及公開內部待辦；概念標示、DUO即將上市與不接受訂購狀態保留。未修改詢盤SMTP、Secrets、DNS、帳號或獨立rebuild。
+- GitHub程式提交4bd42b161b4f610b27870a6129ca4e142a38a307，codex/geo-backup-20261011遠端讀回一致。Vercel既有專案從精確SHA建立production dpl_8A2wFZcgdZfdNT4ZY1ptdSz9C8bG，READY、aliasError=null，平台SHA相符，aliases含hkminijungle.com及www。唯一部署網址 https://hk-minijungle-site-747tusvdh-bambi2008s-projects.vercel.app；沿用保護。
+- 發布前61頁build、42/42檢查及46頁本地SEO通過；Standard ed2b189d-5bab-4480-b994-1bbb1d0b2254 completed、0報告漏洞，限server兩檔與支持呼叫鏈，不是整倉無漏洞證明。正式46頁SEO再跑通過，description46個獨立，12篇語言版本Article未知日期維持不填。
+- 正式無JavaScript瀏覽器驗/en/nope及/en/about/nope：HTTP404、html lang=en、Content-Language=en、noindex、英文H1「This path has not taken root.」。證實Vercel function確實取得生成HTML，未回200假404。精確正常路由與舊文網址保持正常。
+- 正式真實Playwright：兩篇文章中英四URL全部200、不含撤下名稱／規格、各2個概念標示；技術參考details實點展開；GET/api/contact200、available=true，聯絡表單method=post、submitEnabled=true、pageerror0。初次submit定位使用不存在的顯式type屬性而超時，不列通過；改依DOM實際button.type及accessible name重驗通過。未POST、未再發郵件。
+- 不宣稱Google／AI快取、收錄、排名或詢盤量已改變；當前GSC數據及A18／A02新文章仍待後續。前一production dpl_2i14rRMbJpjTXEkZBz2yHHTNV7j8作回退參考，未回退。後續文件提交不改上述正式程式SHA。
+
 ## 2026-11-27 — Namecheap詢盤接入（已發布，SMTP已接受一封TEST）
 
 - 後續收件確認：用戶在收到核對TEST郵件的問題後回覆「搞定了」，按上下文記為用戶確認收件完成；未直接存取其郵箱或推斷信件位於哪個資料夾。僅更新文件，不重發郵件、不改正式程式或再次部署。下方待確認描述保留為發布時的歷史狀態。

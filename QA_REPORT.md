@@ -943,6 +943,8 @@ Residual limitation: 当前是三张连续生成关键画面经本地浏览器�
 
 # 2026-12-07 — 公開清單修訂與英文404
 
+- 正式驗收：GitHub4bd42b161b4f610b27870a6129ca4e142a38a307，Vercel dpl_8A2wFZcgdZfdNT4ZY1ptdSz9C8bG READY／aliasError=null／SHA及自訂域名一致。46頁正式SEO通過；無JS/en/nope及/en/about/nope均404、lang=en、noindex與英文H1。兩原文章中英四URL200、各2概念標示、撤下內容不存在；技術details實點展開，GET/api/contact200 available=true，表單post／啟用，pageerror0。初次表單type屬性定位超時未列通過，改用DOM property及實際accessible name後重驗通過。無SMTP新發信；詳細部署記錄見DEPLOYMENT_REPORT。
+
 - 用戶指示讀取並修改2026-12-07清單，並明確確認合作方不點名／保留網址，以及Xponge、DualFlow去掉專利稱謂。完整決策對照見OPEN_ISSUES_2026-12-07.md；沒有將清單內部價格／禁區／未成文簡報變成公開資訊，沒有新發郵件。
 - 已檢查真實工具／Skills；沿用缺失原簡報豁免與sites:sites本地流程（hosting無project_id，保持原Vercel）。invoke vercel:react-best-practices、vercel:verification、local-web-self-check及playwright。沒有新視覺體系，不需另立Product Design視覺系統。保留獨立rebuild、其他聊天AGENTS／文件與輸出。
 - 更動：公開頁、卡片、文章標題／摘要／圖片、FAQ與schema同步清理；兩篇原網址保留，會議合照改現有概念圖片並標概念。未確認尺寸／株數／每月養護與AI宣告撤下，不補別的數字。DUO維持即將上市、不接受訂購。技術原理及有助選型／養護的條件說明保留。42項檢查包含全部46索引頁禁詞與概念標示。
