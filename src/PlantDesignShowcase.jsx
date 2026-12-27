@@ -25,7 +25,7 @@ export function PlantDesignShowcase({ locale }) {
           {designs.map((item, index) => <button type="button" key={item.zh} aria-pressed={selected === index} aria-controls="plant-design-preview" onClick={() => setSelected(index)}><span>{String(index + 1).padStart(2, "0")}</span>{en ? item.en : item.zh}</button>)}
         </div>
         <div className="plant-design-preview" id="plant-design-preview" key={number}>
-          <ImageFrame src={`/images/plant-designs/plant-design-${number}-scene.png`} alt={en ? `${design.en} concept planting palette in an office setting` : `${design.zh}植物搭配的辦公場景概念效果`} locale={locale} labelText={en ? "Concept visualisation" : "概念效果圖"} width={selected < 3 ? 1528 : 1529} height={1029} />
+          <ImageFrame src={`/images/plant-designs/plant-design-${number}-scene.png`} alt={en ? `${design.en} concept planting palette in an office setting` : `${design.zh}植物搭配的辦公場景概念效果`} locale={locale} labelText={en ? "Concept visualisation" : "概念效果圖"} width={selected < 3 ? 1528 : 1529} height={1029} sizes="auto, (max-width: 800px) calc(100vw - 40px), 816px" defer />
           <div className="plant-design-copy">
             <p className="eyebrow">{number} / 07</p><h3>{en ? design.en : design.zh}</h3><p>{design.body[en ? 1 : 0]}</p>
             <h4>{en ? "Proposed planting mix" : "植物擬配"}</h4><ul>{design.plants.map((plant) => <li key={plant[0]}>{plant[en ? 1 : 0]}</li>)}</ul>

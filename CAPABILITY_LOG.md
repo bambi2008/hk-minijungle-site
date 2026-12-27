@@ -1,5 +1,15 @@
 # Capability Log
 
+## 圖片載入優化（本輪，進行中）
+
+- 本地完成：91素材、421 AVIF＋423 WebP記錄（包含既有資源），原圖不改；Logo193544→10540/29996bytes。四樣本16px luma SSIM .9830–.9955；640Logo解碼RGBA與同尺寸原稿逐位元相等。61頁build、46/46回歸及46頁本地SEO通過。獨立冷context未捲動圖片位元組：手機home668204→209852、solutions1130452→238956；桌面home1277354→311030、solutions2848436→241126，不是field載入時間。
+- React review／full verification／local-web-self-check／真實Playwright通過：圖集按鈕02、End11、Home01、鼠標拖動02、七方案AVIF解碼、細節展開、390px無整頁溢出、DUO End03、無IntersectionObserver回退、無JS圖片真正可見、英文技術圖及WebP切換解碼，pageerror0。開發server首次等待load超時不算通過，改正式build preview驗收；圖片性能僅網路/DOM，無DevTools trace MCP，不報Lighthouse/CWV。
+- Standard70b67c62-e848-4dd7-9935-c595376854bc completed、0報告漏洞，父級按baseline／architecture／三邊界source trace審查，無獨立reviewer。啟動後生成manifest完成造成snapshot變更告警；封存前已重讀最終固定本地路徑資料，不冒稱正式提交逐位元認證。報告C:/Users/ss/.codex/state/plugins/codex-security/scans/src/unversioned_20261227T132112Z_dc560246/report.md。用量partial/turn_in_progress，最終總數交host。發布結果待正式驗收補記。
+
+- 用戶要求在保持清晰度前提下降低圖片載入負擔。已核對實際工具與Skills，invoke web-perf、sites:sites本地生命周期、vercel:verification、playwright、local-web-self-check及vercel:react-best-practices。hosting無project_id，保留原Vercel；缺失策略簡報沿用既有原站豁免，未聲稱讀過Section19；不動rebuild或其他聊天改動。
+- 流程：原圖→可重現多尺寸衍生圖→picture/sizes及圖集可見範圍→實際瀏覽器currentSrc/傳輸位元組/清晰度及互動。現有已安裝Playwright可量網路及DOM；沒有Chrome DevTools trace MCP，不虛構CWV／Lighthouse評分。改前正式手機與桌面home/solutions獨立context：Logo193544bytes，桌面solutions未捲動已有12個圖片請求（含Logo），多個不在視窗內的圖集同時預載；畫廊通用70vw與實際同高寬度不符。
+- 保留原始供圖、完整構圖、概念標示、拖動／按鈕／鍵盤與無JS瀏覽；首屏圖不延遲。完成前執行實際品質比較、build／相關回歸／SEO、full verification與Standard security scan，記QA_REPORT及發布紀錄。原站GitHub／Vercel授權持續適用；不碰郵件、密鑰或DNS。
+
 ## 2026-12-07 — 仍公開問題清單修訂（進行中）
 
 - 最終狀態：本輪已發布；下方進行中描述為歷史步驟。精確GitHub4bd42b161b4f610b27870a6129ca4e142a38a307、Vercel dpl_8A2wFZcgdZfdNT4ZY1ptdSz9C8bG READY／SHA／aliases一致。invoke vercel:deployments-cicd，使用既有MCP從Git精確提交構建。正式46頁SEO、兩英文無JS真404、四原文章200／概念標示、技術展開及詢盤GET／表單啟用通過；無pageerror、不發信。見DEPLOYMENT_REPORT；GSC／快取／新文章不算完成。

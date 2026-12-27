@@ -15,7 +15,7 @@ export function SystemTechnologyPage({ locale }) {
   return (
     <>
       <section className="system-tech-head system-tech-head--immersive">
-        <ImageFrame src="/images/xponge-material-concept.jpg" alt={copy("Xponge材料與葉片概念微距圖", "Concept macro view of Xponge and foliage")} locale={locale} labelText="概念效果圖 / Concept visualisation" eager motion="none" className="system-tech-head__image" />
+        <ImageFrame src="/images/xponge-material-concept.jpg" alt={copy("Xponge材料與葉片概念微距圖", "Concept macro view of Xponge and foliage")} locale={locale} labelText="概念效果圖 / Concept visualisation" eager motion="none" sizes="100vw" className="system-tech-head__image" />
         <div className="page-shell system-tech-head__content">
         <p className="eyebrow">CANVIVA · Technology</p>
         <h1>{copy("讓植物長得好，從根部環境開始。", "Better growing conditions, from the roots up.")}</h1>

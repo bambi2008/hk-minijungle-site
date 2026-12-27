@@ -100,10 +100,11 @@ const summary = await llms.text();
 check(llms.status === 200 && llms.headers.get("content-type")?.startsWith("text/plain") && locations.every(url => summary.includes(url)), "LLM summaries and MIME");
 for (const [route, html] of checks) {
   const bundles = [...new Set([...html.matchAll(/(?:src|href)="(\/assets\/[^"]+)"/g)].map(m => m[1]))];
-  const hero = html.match(/<picture><source type="image\/webp" srcSet="([^"]+)"/)?.[1].split(", ").at(-1)?.split(" ")[0];
+  const heroFrame = html.match(/<figure\b[^>]*class="image-frame[^\"]*"[^>]*>([\s\S]*?)<\/figure>/)?.[1];
+  const hero = heroFrame?.match(/<source\b[^>]*srcSet="([^"]+)"/)?.[1].split(", ").at(-1)?.split(" ")[0];
   let bytes = Buffer.byteLength(html);
   for (const asset of [...bundles, ...(hero ? [hero] : [])]) {
-    const expectedPath = /^\/(?:assets\/[a-zA-Z0-9._-]+\.(?:js|css)|images\/optimized\/[a-zA-Z0-9_-]+\.webp)$/.test(asset);
+    const expectedPath = /^\/(?:assets\/[a-zA-Z0-9._-]+\.(?:js|css)|images\/optimized\/[a-zA-Z0-9_-]+\.(?:webp|avif))$/.test(asset);
     check(expectedPath, route + " unexpected asset path " + asset);
     if (!expectedPath) continue;
     const assetUrl = new URL(asset, base);
@@ -116,7 +117,7 @@ for (const [route, html] of checks) {
     if (!local) check(["public", "max-age=31536000", "immutable"].every(token => res.headers.get("cache-control")?.includes(token)), asset + " immutable cache");
   }
   check(!!hero && bytes < 1500000, route + " entry bundle + hero budget: " + bytes + " bytes");
-  console.log(route + ": " + bytes + " bytes (HTML + entry JS/CSS + largest hero WebP; not browser transfer timing)");
+  console.log(route + ": " + bytes + " bytes (HTML + entry JS/CSS + largest preferred hero image; not browser transfer timing)");
 }
 console.log("Pages: " + locations.length + "; unique descriptions: " + descriptions.size + "; article pages without verified dates: " + missingArticleDates);
 console.log("External Google Rich Results and real-browser transfer measurements require separate verification.");

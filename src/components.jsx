@@ -76,13 +76,30 @@ export function EvidenceBadge({ locale, type = "concept", text }) {
   return <span className={`evidence-badge evidence-badge--${type}`}>{text ?? labels[type]}</span>;
 }
 
-export function ImageFrame({ src, alt, locale, label = "concept", labelText, className = "", eager = false, sources = EMPTY_IMAGE_SOURCES, sizes, width, height, motion = "auto" }) {
+export function ImageFrame({ src, alt, locale, label = "concept", labelText, className = "", eager = false, sources = EMPTY_IMAGE_SOURCES, sizes, width, height, motion = "auto", defer = false, preload = false }) {
   const frameRef = useRef(null);
+  const [nearViewport, setNearViewport] = useState(false);
+  const loadImage = eager || !defer || preload || nearViewport;
   const optimized = sources.length ? null : imageManifest[src];
-  const imageSizes = sizes || "(max-width: 800px) 100vw, 70vw";
+  const imageSizes = sizes || "(max-width: 800px) calc(100vw - 40px), min(1280px, calc(100vw - 128px))";
   const pictureSources = optimized
-    ? [{ type: "image/webp", srcSet: optimized.variants.map(item => `${item.src} ${item.width}w`).join(", ") }]
+    ? [
+        ...(optimized.avifVariants?.length ? [{ type: "image/avif", srcSet: optimized.avifVariants.map(item => `${item.src} ${item.width}w`).join(", ") }] : []),
+        { type: "image/webp", srcSet: optimized.variants.map(item => `${item.src} ${item.width}w`).join(", ") },
+      ]
     : sources;
+  useEffect(() => {
+    if (!defer || eager || nearViewport) return;
+    if (!window.IntersectionObserver) { setNearViewport(true); return; }
+    const observer = new IntersectionObserver((entries) => {
+      if (entries.some(entry => entry.isIntersecting)) {
+        setNearViewport(true);
+        observer.disconnect();
+      }
+    }, { rootMargin: "320px 0px" });
+    if (frameRef.current) observer.observe(frameRef.current);
+    return () => observer.disconnect();
+  }, [defer, eager, nearViewport]);
   useEffect(() => {
     const frame = frameRef.current;
     if (!frame || eager || motion === "none" || !window.IntersectionObserver) return;
@@ -108,12 +125,13 @@ export function ImageFrame({ src, alt, locale, label = "concept", labelText, cla
   }, [src, eager, motion]);
   const image = (
     <img
-      src={src}
+      src={loadImage ? src : undefined}
       data-source={src}
       alt={alt}
       loading={eager ? "eager" : "lazy"}
       fetchPriority={eager ? "high" : undefined}
       decoding="async"
+      data-deferred-source={defer && !loadImage ? "true" : undefined}
       sizes={imageSizes}
       width={width || optimized?.width}
       height={height || optimized?.height}
@@ -123,20 +141,25 @@ export function ImageFrame({ src, alt, locale, label = "concept", labelText, cla
   return (
     <figure ref={frameRef} className={`image-frame ${className}`} data-motion={motion}>
       {pictureSources.length ? (
-        <picture>
-          {pictureSources.map((source) => <source key={source.type} type={source.type} srcSet={source.srcSet} sizes={imageSizes} />)}
+        <picture data-deferred-source={defer && !loadImage ? "true" : undefined}>
+          {pictureSources.map((source) => <source key={source.type} type={source.type} srcSet={loadImage ? source.srcSet : undefined} sizes={imageSizes} />)}
           {image}
         </picture>
       ) : image}
+      {defer ? <noscript><style>{'[data-deferred-source="true"] { display: none !important; }'}</style><picture>{pictureSources.map((source) => <source key={source.type} type={source.type} srcSet={source.srcSet} sizes={imageSizes} />)}<img src={src} alt={alt} loading="lazy" decoding="async" width={width || optimized?.width} height={height || optimized?.height} /></picture></noscript> : null}
       {label ? <EvidenceBadge locale={locale} type={label} text={labelText} /> : null}
     </figure>
   );
 }
 
 function BrandLogo({ className = "", eager = false }) {
+  const logo = imageManifest["/images/hk-minijungle-logo.png"];
   return (
     <span className={`brand-logo ${className}`} aria-hidden="true">
-      <img src="/images/hk-minijungle-logo.png" alt="" loading={eager ? "eager" : "lazy"} decoding="async" />
+      <picture>
+        {logo ? <source type="image/webp" srcSet={logo.variants.map(item => `${item.src} ${item.width}w`).join(", ")} sizes="232px" /> : null}
+        <img src="/images/hk-minijungle-logo.png" alt="" loading={eager ? "eager" : "lazy"} decoding="async" width={logo?.width} height={logo?.height} />
+      </picture>
     </span>
   );
 }

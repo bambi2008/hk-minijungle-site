@@ -6,6 +6,7 @@ export function OfficeSceneGallery({ images, locale, title }) {
   const trackRef = useRef(null);
   const dragRef = useRef(null);
   const [current, setCurrent] = useState(0);
+  const [nearViewport, setNearViewport] = useState(false);
   const en = locale === "en";
   const galleryId = useId();
   const trackId = `scene-track-${galleryId}`;
@@ -33,6 +34,18 @@ export function OfficeSceneGallery({ images, locale, title }) {
     observer.observe(track);
     return () => observer.disconnect();
   }, [images]);
+
+  useEffect(() => {
+    if (!window.IntersectionObserver) { setNearViewport(true); return; }
+    const observer = new IntersectionObserver((entries) => {
+      if (entries.some(entry => entry.isIntersecting)) {
+        setNearViewport(true);
+        observer.disconnect();
+      }
+    }, { rootMargin: "320px 0px" });
+    if (trackRef.current) observer.observe(trackRef.current);
+    return () => observer.disconnect();
+  }, []);
 
   function goTo(index) {
     const track = trackRef.current;
@@ -79,7 +92,7 @@ export function OfficeSceneGallery({ images, locale, title }) {
       <div className="home-office-gallery" id={trackId} ref={trackRef} tabIndex={0} aria-label={en ? `${galleryTitle} images` : `${galleryTitle}圖片`} aria-describedby={helpId} onScroll={updateCurrent} onKeyDown={handleKey} onPointerDown={startDrag} onPointerMove={moveDrag} onPointerUp={endDrag} onPointerCancel={endDrag} onLostPointerCapture={endDrag} onDragStart={(event) => event.preventDefault()}>
         {images.map((image, index) => (
           <div className="home-office-slide" key={image.src} role="group" aria-roledescription={en ? "slide" : "圖片"} aria-label={`${index + 1} / ${images.length}`} style={{ aspectRatio: `${image.width} / ${image.height}` }}>
-            <ImageFrame src={image.src} alt={en ? image.en : image.zh} locale={locale} label="concept" labelText={en ? "Concept visualisation" : "概念效果圖"} width={image.width} height={image.height} />
+            <ImageFrame src={image.src} alt={en ? image.en : image.zh} locale={locale} label="concept" labelText={en ? "Concept visualisation" : "概念效果圖"} width={image.width} height={image.height} sizes="auto, (max-width: 800px) 140vw, 1100px" defer preload={nearViewport && Math.abs(index - current) <= 1} />
           </div>
         ))}
       </div>

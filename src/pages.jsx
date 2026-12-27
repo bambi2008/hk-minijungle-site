@@ -863,7 +863,7 @@ function JournalPreview({ locale }) {
 function JournalCard({ post, locale }) {
   const data = localize(post, locale);
   const imageLabel = post.imageLabel === undefined ? "concept" : post.imageLabel;
-  return <article className="journal-card"><SiteLink href={`/${locale}/journal/${post.slug}`}><ImageFrame src={post.image} alt={data.title} locale={locale} label={imageLabel} /></SiteLink><div className="journal-card__meta"><span>{post.category}</span><span>{post.readingTime}</span></div><h3><SiteLink href={`/${locale}/journal/${post.slug}`}>{data.title}</SiteLink></h3><p>{data.excerpt}</p><ArrowLink href={`/${locale}/journal/${post.slug}`}>{getLocaleCopy(locale).common.learnMore}</ArrowLink></article>;
+  return <article className="journal-card"><SiteLink href={`/${locale}/journal/${post.slug}`}><ImageFrame src={post.image} alt={data.title} locale={locale} label={imageLabel} sizes="(max-width: 800px) calc(100vw - 40px), 640px" /></SiteLink><div className="journal-card__meta"><span>{post.category}</span><span>{post.readingTime}</span></div><h3><SiteLink href={`/${locale}/journal/${post.slug}`}>{data.title}</SiteLink></h3><p>{data.excerpt}</p><ArrowLink href={`/${locale}/journal/${post.slug}`}>{getLocaleCopy(locale).common.learnMore}</ArrowLink></article>;
 }
 
 export function ArticlePageLegacy({ locale, post }) {
@@ -882,9 +882,9 @@ export function ArticlePage({ locale, post }) {
   const imageLabel = post.imageLabel === undefined ? "concept" : post.imageLabel;
   const gallery = post.gallery || [];
   const media = post.galleryLayout === "hero-plus-gallery"
-    ? <><ImageFrame src={post.image} alt={data.title} locale={locale} label={imageLabel} eager /><div className="article__media-row article__media-row--gallery">{gallery.map((image) => <ImageFrame key={image} src={image} alt={data.title} locale={locale} label={post.galleryLabel || null} eager />)}</div></>
+    ? <><ImageFrame src={post.image} alt={data.title} locale={locale} label={imageLabel} eager /><div className="article__media-row article__media-row--gallery">{gallery.map((image) => <ImageFrame key={image} src={image} alt={data.title} locale={locale} label={post.galleryLabel || null} sizes="(max-width: 800px) calc(100vw - 40px), 640px" />)}</div></>
     : gallery.length
-      ? <div className="article__media-row">{[post.image, ...gallery].map((image) => <ImageFrame key={image} src={image} alt={data.title} locale={locale} label={image === post.image ? imageLabel : post.galleryLabel || null} eager />)}</div>
+      ? <div className="article__media-row">{[post.image, ...gallery].map((image) => <ImageFrame key={image} src={image} alt={data.title} locale={locale} label={image === post.image ? imageLabel : post.galleryLabel || null} sizes="(max-width: 800px) calc(100vw - 40px), 640px" eager />)}</div>
       : <ImageFrame src={post.image} alt={data.title} locale={locale} label={imageLabel} eager />;
   return <><article className="article page-shell"><Breadcrumbs locale={locale} items={[{ label: getLocaleCopy(locale).nav.journal, href: journalHref }, { label: data.title }]} /><div className="article__header"><p className="eyebrow">{post.category} · {post.readingTime}</p><h1>{data.title}</h1><p>{data.excerpt}</p><button className="share-button" onClick={() => navigator.clipboard?.writeText(window.location.href)}><ShareNetwork aria-hidden="true" />{locale === "en" ? "Copy article link" : "複製文章連結"}</button></div>{media}<div className="article__body">{data.body.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}<aside><strong>{locale === "en" ? "Practice note" : "實踐筆記"}</strong><p>{locale === "en" ? "This note connects the decisions behind living systems with the spaces and people they serve." : "這篇筆記把自然系統背後的設計決定，連結到實際服務的空間與使用者。"}</p></aside></div></article><FinalCta locale={locale} title={locale === "en" ? "Have a relevant space or perspective?" : "你有相關空間或觀點嗎？"} href={partnerHref} label={getLocaleCopy(locale).common.enquire} /></>;
 }

@@ -954,3 +954,16 @@ Residual limitation: 当前是三张连续生成关键画面经本地浏览器�
 - 本機HTTP實測308至https根；https根及www各301至/zh-hk。本輪未改這項已正常的跳轉；不是沿用外部代理500作失敗結論。
 - Standard ed2b189d-5bab-4480-b994-1bbb1d0b2254 completed、0報告漏洞。0.1.34按runtime綁actual server目錄兩檔；獨立基線／父級source trace與白名單檔案讀取、原詢盤隔離核對完成；支持前端／構建／路由只作context，不冒稱整倉認證。官方SECURITY resolver空結果。report C:/Users/ss/.codex/state/plugins/codex-security/scans/server/unversioned_20261207T061538Z_069fbffe/report.md。部分usage／turn_in_progress不當作最終token總量。Vercel資產納入及404回應屬發布後功能驗收，不預稱通過。
 - 正式發布、精確SHA、原頁200／新404及詢盤GET驗收結果記DEPLOYMENT_REPORT。不宣稱搜尋排名恢復、Google/AI快取更新、GSC統計接通或A18/A02發布；本輪沒有再發TEST。
+
+# 圖片載入優化（本輪）
+
+- User story：進入頁面／翻圖→維護者圖片清單→AVIF/WebP picture及實際sizes→可見範圍與相鄰圖片載入→瀏覽器解碼顯示。原圖、構圖、概念標示及所有既有圖片保留；不改後端、郵件、產品文案或獨立rebuild。
+- 91個素材條目，421 AVIF／423 WebP記錄，WebP包含原247既有版本；photo AVIF60 4:4:4、exploded72、WebP82，320／640Logo lossless。最大不超原寬且上限2048。Logo193544→10540／29996bytes，640解碼RGBA與同尺寸原稿完全相同；有損照片不宣稱像素相同。四代表樣本16px luma SSIM：mall.98435、foliage.98301、diagram.99555、palette.98962，並目視葉片／材質／字體。原圖未重新編碼。
+- 61頁build成功，4593 modules；main622.71kB/gzip182.00kB，因多格式清單較此前553.26kB增加，既有chunk>500kB與ArrowLeft告警保留。圖片初次下載節省遠大於清單增加，未把此輪稱為JS效能重構。46/46檢查及46頁本地SEO通過；技術圖依語言、真404、產品與既有聯絡防護回歸保持。
+- 實際瀏覽器冷context，reduced motion、不捲動、networkidle：390×844 DPR2 home圖片668204→209852bytes（5→3檔，-68.6%），solutions1130452→238956（8→4，-78.9%）；1440×1000 DPR1 home1277354→311030（6→4，-75.7%），solutions2848436→241126（12→4，-91.5%）。只算圖片encodedBodySize，不代表field速度或CWV。baseline與本地currentSrc證據output/qa/image-loading/，不提交暫存輸出。
+- 真實互動：初始三畫廊附URL數2／0／0；Next02、End11及末圖decode、Home01、鼠標拖動02。七植物方案逐一aria-pressed與正確AVIF currentSrc／decode；細節實點展開。無JS gallery占位display:none、noscript真圖294×245可見／decode；缺少IntersectionObserver手機DUO仍03/03並解碼，375px document<390 viewport無整頁溢出。英文diagram AVIF及切換source.type後WebP皆解碼，非舊版實機測試。pageerror0。
+- web-perf／sites:sites local／vercel:verification／React review／local-web-self-check／playwright已invoke。Developer原生預覽第一次等待load30秒超時，未列通過；改用完整production preview後通過。沒有Chrome DevTools trace MCP，未生成Lighthouse分數或真實用戶數據。初次Logo比較的flatten/resize順序不同造成false，已統一RGBA基線重驗，最大可見channel差0。
+- Standard70b67c62-e848-4dd7-9935-c595376854bc completed／0報告漏洞。父級依baseline brief、threat model與三邊界核對，無獨立reviewer；支持本地編碼與Vercel AVIF精確hash cache rule。啟動時manifest尚在生成，封存前重讀最終資料；平台告警結果保存為原snapshot，未宣稱逐位元正式提交認證。範圍限圖片源碼，不含依賴、媒體二進位、後端或全部舊功能。報告C:/Users/ss/.codex/state/plugins/codex-security/scans/src/unversioned_20261227T132112Z_dc560246/report.md；partial/turn_in_progress用量不引用為最終數。
+- 正式發布與上線後AVIF MIME／immutable cache／相同條件下載量另記DEPLOYMENT_REPORT。尚未把本地位元組測量當作已上線結果。
+
+<!-- image-loading-qa:end -->
