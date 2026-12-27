@@ -966,4 +966,6 @@ Residual limitation: 当前是三张连续生成关键画面经本地浏览器�
 - Standard70b67c62-e848-4dd7-9935-c595376854bc completed／0報告漏洞。父級依baseline brief、threat model與三邊界核對，無獨立reviewer；支持本地編碼與Vercel AVIF精確hash cache rule。啟動時manifest尚在生成，封存前重讀最終資料；平台告警結果保存為原snapshot，未宣稱逐位元正式提交認證。範圍限圖片源碼，不含依賴、媒體二進位、後端或全部舊功能。報告C:/Users/ss/.codex/state/plugins/codex-security/scans/src/unversioned_20261227T132112Z_dc560246/report.md；partial/turn_in_progress用量不引用為最終數。
 - 正式發布與上線後AVIF MIME／immutable cache／相同條件下載量另記DEPLOYMENT_REPORT。尚未把本地位元組測量當作已上線結果。
 
+- 正式發布737e3dd8e8956aa29e75577081d4ab6f1f830def，Vercel dpl_Edggv5kKhQoemvXs5qXfxviHbaK3 READY／SHA／aliases一致；46頁正式SEO、8代表資源MIME／bytes／SHA256／immutable全通過。正式手機兩頁圖片位元組與本地相同；桌面home241068（本地311030多一張原生lazy預取Xponge圖）、solutions241126；保留實測差異，非時間倍數。正式Next02／End11與AVIF末圖、無JS真圖decode、contact available=true、pageerror0；未POST。指定部署15分鐘error/fatal無匹配，不當作全監控。dev/preview已關閉。Git初次408核實舊遠端後臨時HTTP/1.1＋postBuffer恢復成功。完整發布證據見DEPLOYMENT_REPORT。
+
 <!-- image-loading-qa:end -->

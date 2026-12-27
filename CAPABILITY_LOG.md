@@ -2,6 +2,8 @@
 
 ## 圖片載入優化（本輪，進行中）
 
+- 最終狀態已發布；下方進行中為歷史。Git737e3dd8e8956aa29e75577081d4ab6f1f830def與Vercel dpl_Edggv5kKhQoemvXs5qXfxviHbaK3 READY／SHA／aliases吻合。invoke vercel:deployments-cicd／open_deployments；首次Git408後臨時HTTP設定恢復、遠端核實，不改長期配置。正式46頁SEO、8個AVIF/WebP資源MIME／完整hash／immutable、正式翻頁／無JS與詢盤GET通過；手機圖片-68.6%/-78.9%，桌面-81.1%/-91.5%，非時間倍數。細節及原生lazy波動見DEPLOYMENT_REPORT，preview已停止。
+
 - 本地完成：91素材、421 AVIF＋423 WebP記錄（包含既有資源），原圖不改；Logo193544→10540/29996bytes。四樣本16px luma SSIM .9830–.9955；640Logo解碼RGBA與同尺寸原稿逐位元相等。61頁build、46/46回歸及46頁本地SEO通過。獨立冷context未捲動圖片位元組：手機home668204→209852、solutions1130452→238956；桌面home1277354→311030、solutions2848436→241126，不是field載入時間。
 - React review／full verification／local-web-self-check／真實Playwright通過：圖集按鈕02、End11、Home01、鼠標拖動02、七方案AVIF解碼、細節展開、390px無整頁溢出、DUO End03、無IntersectionObserver回退、無JS圖片真正可見、英文技術圖及WebP切換解碼，pageerror0。開發server首次等待load超時不算通過，改正式build preview驗收；圖片性能僅網路/DOM，無DevTools trace MCP，不報Lighthouse/CWV。
 - Standard70b67c62-e848-4dd7-9935-c595376854bc completed、0報告漏洞，父級按baseline／architecture／三邊界source trace審查，無獨立reviewer。啟動後生成manifest完成造成snapshot變更告警；封存前已重讀最終固定本地路徑資料，不冒稱正式提交逐位元認證。報告C:/Users/ss/.codex/state/plugins/codex-security/scans/src/unversioned_20261227T132112Z_dc560246/report.md。用量partial/turn_in_progress，最終總數交host。發布結果待正式驗收補記。

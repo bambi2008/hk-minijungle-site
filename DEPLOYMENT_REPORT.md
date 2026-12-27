@@ -1,5 +1,16 @@
 # 官網發佈記錄
 
+## 圖片載入優化（本輪，已發布）
+
+- 正式程式737e3dd8e8956aa29e75577081d4ab6f1f830def，既有GitHub codex/geo-backup-20261011讀回一致；608檔（594個新衍生檔，14個源碼／清單／測試／文件），不含原圖重編碼、rebuild、輸出、暫存檔或環境檔。首次50.8MB增量推送HTTP408，確認遠端未更新後，僅本次命令使用HTTP/1.1與postBuffer恢復成功，無強推／新帳號／持久Git設定變更。
+- Vercel dpl_Edggv5kKhQoemvXs5qXfxviHbaK3，production READY、aliasError=null、平台SHA737e3dd吻合；aliases含hkminijungle.com及www。唯一部署URL https://hk-minijungle-site-j58kdc6rz-bambi2008s-projects.vercel.app。既有專案／team，從Git精確SHA構建，remote build19s、61頁；保護保留，無DNS、Secrets、郵件或帳號變更。
+- 91素材、421 AVIF／423 WebP清單，原圖與構圖保留；多尺寸含768/1200，照片AVIF60 4:4:4、文字結構圖72，Logo lossless320/640。圖集靠近視窗才附下載URL，準備當前及鄰圖；sizes auto＋舊瀏覽器備援；首圖保持high/eager，無JS真圖回退。46/46本地檢查與46頁本地／正式SEO通過，畫質及本地互動詳QA_REPORT／IMAGE_OPTIMIZATION。
+- 正式8個代表資源（兩Logo、辦公／商場／方案AVIF、中英1536技術圖AVIF及768技術圖WebP）皆GET200、MIME正確、bytes與SHA256逐檔等於本地、Cache-Control public/max-age31536000/immutable。新AVIF規則只匹配固定內容hash檔名，未擴大快取HTML/API。
+- 真實Playwright正式冷context、reduced motion、不捲動、networkidle：手機390×844 DPR2 home668204→209852bytes（-68.6%，5→3圖），solutions1130452→238956（-78.9%，8→4）；桌面1440×1000 DPR1 home1277354→241068（-81.1%，6→3），solutions2848436→241126（-91.5%，12→4）。只算圖片encodedBodySize，非用戶網速或CWV。桌面home本地曾多預取69962bytes的Xponge圖，原生lazy預取時機因環境不同，保留兩組實測，不混作同一樣本。
+- 正式瀏覽器Next02、End11、末圖AVIF decode通過，pageerror0；無JS手機noscript圖294×245真實可見並解碼；GET/api/contact available=true，未POST或發TEST。15分鐘指定部署error/fatal分組查詢無匹配，不代表完整監控；未新建drain或平台統計。
+- Standard70b67c62-e848-4dd7-9935-c595376854bc已封存0報告漏洞；父級baseline＋source trace，無獨立reviewer，manifest生成造成原snapshot變更告警與範圍限制見QA，不宣稱整站／正式SHA逐位元認證。main因多格式清單較大622.71kB/gzip182.00kB、既有chunk及ArrowLeft告警保留，非JS重構或真實CWV測試。
+- 前一production dpl_8A2wFZcgdZfdNT4ZY1ptdSz9C8bG僅作回退參考，未回退。自啟dev與preview均關閉。後續文件提交只補發布驗收，不更改以上正式程式SHA。
+
 ## 2026-12-07 — 公開文案清理與英文404（已發布）
 
 - 用戶確認合作方不點名、文章原網址保留、Xponge／DualFlow先撤去專利稱謂。移除未確認規格、AI承諾及公開內部待辦；概念標示、DUO即將上市與不接受訂購狀態保留。未修改詢盤SMTP、Secrets、DNS、帳號或獨立rebuild。
